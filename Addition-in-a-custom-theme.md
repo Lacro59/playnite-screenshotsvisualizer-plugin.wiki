@@ -71,17 +71,17 @@ In full screen application only the differents resources are available.
 ```
 <StackPanel Name="PART_SsvButtonWithJustIcon" With="optional" Height="optional" />
 ```
-![](https://i.imgur.com/mU3mRdH.png)
+![](https://i.imgur.com/Gmywfyu.png)
 
 ```
 <StackPanel Name="PART_SsvButtonWithTitle" With="optional" Height="optional" />
 ```
-![](https://i.imgur.com/Ul7aAY0.png)
+![](https://i.imgur.com/aAlksVz.png)
 
 ```
 <StackPanel Name="PART_SsvButtonWithTitleAndDetails" With="optional" Height="optional" />
 ```
-![](https://i.imgur.com/K0qMIaW.png)
+![](https://i.imgur.com/EfySenj.png)
 
 
 ## Create a custom button what open plugin view
@@ -93,10 +93,10 @@ In full screen application only the differents resources are available.
 ```
 <StackPanel Name="PART_SsvSinglePicture" With="optional" Height="optional" />
 ```
-![](https://i.imgur.com/Q5OP2KS.png)
+![](https://i.imgur.com/jV9WJ0J.png)
 
 ## Show list screenshots
 ```
 <StackPanel Name="PART_SsvListScreenshots" With="optional" Height="optional" />
 ```
-![](https://i.imgur.com/QB1w9Bd.png)
+![](https://i.imgur.com/gBUO7RM.png)
