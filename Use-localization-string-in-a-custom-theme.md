@@ -1,4 +1,7 @@
-For use and see in theme editor a localisation string from plugin:
+For use and see in theme editor a localisation string from plugin, you must get the _"LocSource.xaml"_ and rename it.
+![](https://i.imgur.com/kvS1dEo.png)
+
+And you must a add ans reference it in Blend.
 ![](https://i.imgur.com/3zq1gdm.png)
 
 After, the locazation string is called with _"DynamicResource"_.
