@@ -9,6 +9,7 @@ The _SourceName_ for the plugin is **ScreenshotsVisualizer**
 | CustomOption                       | Type                   | Default       | Description                                                        |
 | ---------------------------------- | ---------------------- | ------------- | ------------------------------------------------------------------ |
 | EnableIntegrationButton            | bool                   | false         | Parameters to display or not the plugin button.                    | 
+| EnableIntegrationViewItem          | bool                   | false         | Parameters to display or not a simple item games list.             | 
 | EnableIntegrationShowSinglePicture | bool                   | false         | Parameters to display or not a control with a single screenshoot.  | 
 | EnableIntegrationShowPictures      | bool                   | false         | Settings to display or not a control with the list of screenshots. | 
 
@@ -45,7 +46,7 @@ If the item is not enabled in the plugin settings, it is collapsed.
 
 ### ViewItem (supporting the different options in the plugin settings)
 ```
-<ContentControl x:Name="CheckLocalizations_CheckLocViewItem" FontSize="Optional" Foreground="Optional" />
+<ContentControl x:Name="ScreenshotsVisualizer_SsvViewItem" FontSize="Optional" Foreground="Optional" />
 ```
 
 ### Button (supporting the different options in the plugin settings)
