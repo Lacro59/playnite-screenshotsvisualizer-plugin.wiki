@@ -46,25 +46,25 @@ If the item is not enabled in the plugin settings, it is collapsed.
 
 ### ViewItem (supporting the different options in the plugin settings)
 ```
-<ContentControl x:Name="ScreenshotsVisualizer_SsvViewItem" FontSize="Optional" Foreground="Optional" />
+<ContentControl x:Name="ScreenshotsVisualizer_PluginViewItem" />
 ```
 
 ### Button (supporting the different options in the plugin settings)
 ```
-<ContentControl x:Name="ScreenshotsVisualizer_SsvButton" FontSize="optional" />
+<ContentControl x:Name="ScreenshotsVisualizer_PluginButton" />
 ```
 ![](https://i.imgur.com/Gmywfyu.png) ![](https://i.imgur.com/TfCE5zr.png)
 
 ### Single screenshot (supporting the different options in the plugin settings)
 ```
-<ContentControl x:Name="ScreenshotsVisualizer_SsvSinglePicture" />
+<ContentControl x:Name="ScreenshotsVisualizer_PluginSinglePicture" />
 ```
 Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.  
 ![](https://i.imgur.com/jV9WJ0J.png)
 
 ### List screenshots (supporting the different options in the plugin settings)
 ```
-<ContentControl x:Name="ScreenshotsVisualizer_SsvListScreenshots" />
+<ContentControl x:Name="ScreenshotsVisualizer_PluginListScreenshots" />
 ```
 Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.  
 ![](https://i.imgur.com/gBUO7RM.png)
@@ -73,7 +73,9 @@ Height is managed in plugin settings but you can defined a `MinHeight` and `MaxH
 
 ### Button (example)
 ```
-<Button Name="PART_SsvCustomButton">your custom template here</Button>
+<Button Name="PART_CustomSsvButton">
+    <ContentControl x:Name="ScreenshotsVisualizer_PluginViewItem" />
+</Button>
 ```
 
 ### Custom list of screenshots (example)
