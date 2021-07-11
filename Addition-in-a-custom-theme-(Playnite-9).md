@@ -71,6 +71,11 @@ Height is managed in plugin settings but you can defined a `MinHeight` and `MaxH
 Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.  
 ![](https://i.imgur.com/gBUO7RM.png)
 
+### List screenshots vertical (supporting the different options in the plugin settings)
+```
+<ContentControl x:Name="ScreenshotsVisualizer_PluginListScreenshotsVertical" />
+```
+
 ## Custom elements with plugin data
 
 ### Button (example)
