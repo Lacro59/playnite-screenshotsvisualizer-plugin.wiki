@@ -6,13 +6,14 @@ The _SourceName_ for the plugin is **ScreenshotsVisualizer**
 
 ### Plugin settings
 
-| CustomOption                       | Type                   | Default       | Description                                                        |
-| ---------------------------------- | ---------------------- | ------------- | ------------------------------------------------------------------ |
-| EnableIntegrationButton            | bool                   | false         | Parameters to display or not the plugin button.                    |
-| EnableIntegrationButtonDetails     | bool                   | false         | Parameters to display or not more infos in the plugin button.      |  
-| EnableIntegrationViewItem          | bool                   | false         | Parameters to display or not a simple item games list.             | 
-| EnableIntegrationShowSinglePicture | bool                   | false         | Parameters to display or not a control with a single screenshoot.  | 
-| EnableIntegrationShowPictures      | bool                   | false         | Settings to display or not a control with the list of screenshots. | 
+| CustomOption                          | Type                   | Default       | Description                                                        |
+| ------------------------------------- | ---------------------- | ------------- | ------------------------------------------------------------------ |
+| EnableIntegrationButton               | bool                   | false         | Parameters to display or not the plugin button.                    |
+| EnableIntegrationButtonDetails        | bool                   | false         | Parameters to display or not more infos in the plugin button.      |  
+| EnableIntegrationViewItem             | bool                   | false         | Parameters to display or not a simple item games list.             | 
+| EnableIntegrationShowSinglePicture    | bool                   | false         | Parameters to display or not a control with a single screenshoot.  | 
+| EnableIntegrationShowPictures         | bool                   | false         | Settings to display or not a control with the list of screenshots. |  
+| EnableIntegrationShowPicturesVertical | bool                   | false         | Settings to display or not a control with the list of vertical screenshots. |
 
 ### Plugin data for game selected
 
