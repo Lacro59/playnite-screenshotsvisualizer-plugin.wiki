@@ -101,3 +101,8 @@ In full screen application only the differents resources are available.
 <StackPanel Name="PART_SsvListScreenshots" With="optional" Height="optional" />
 ```
 ![](https://i.imgur.com/gBUO7RM.png)
+
+## Show list screenshots vertical
+```
+<StackPanel Name="PART_SsvListScreenshotsVertical" With="optional" Height="optional" />
+```
