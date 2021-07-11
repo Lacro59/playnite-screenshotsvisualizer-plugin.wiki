@@ -6,6 +6,7 @@ In full screen application only the differents resources are available.
 | Ssv_HasData                                   | bool              | false         | if have data               |
 | Ssv_Count                                     | double            | 0             |                            |
 | Ssv_ListScreenshots                           | List Screenshots  | List.Empty    | [details](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/blob/main/Models/Screenshot.cs) |
+| Ssv_EnableIntegrationInCustomTheme            | bool              | false         | value from settings             |
 
 
 # Code integration example with options "Custom theme integration"
