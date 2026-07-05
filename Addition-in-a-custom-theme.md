@@ -1,98 +1,247 @@
-You can see a example with [https://github.com/Lacro59/playnite-defaultextend-theme](https://github.com/Lacro59/playnite-defaultextend-theme).
+# Addition in a custom theme
 
-# Differents resources disponible with _[PluginSettings](https://playnite.link/docs/devel/tutorials/extensions/customUiIntegration.html#plugin-settings)_
+For general instructions on how to integrate plugins into Playnite custom themes, refer to the official documentation:
 
-The _SourceName_ for the plugin is **ScreenshotsVisualizer**
+- [Playnite Theme Extension Integration Guide](https://api.playnite.link/docs/tutorials/themes/extensionIntegration.html)
 
-### Plugin settings
+Quick links:
 
-| CustomOption                          | Type                   | Default       | Description                                                        |
-| ------------------------------------- | ---------------------- | ------------- | ------------------------------------------------------------------ |
-| EnableIntegrationButton               | bool                   | false         | Parameters to display or not the plugin button.                    |
-| EnableIntegrationButtonDetails        | bool                   | false         | Parameters to display or not more infos in the plugin button.      |  
-| EnableIntegrationViewItem             | bool                   | false         | Parameters to display or not a simple item games list.             | 
-| EnableIntegrationShowSinglePicture    | bool                   | false         | Parameters to display or not a control with a single screenshoot.  | 
-| EnableIntegrationShowPictures         | bool                   | false         | Settings to display or not a control with the list of screenshots. |  
-| EnableIntegrationShowPicturesVertical | bool                   | false         | Settings to display or not a control with the list of vertical screenshots. |
+- [Home](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki)
+- [Gallery layouts — choosing a screenshot control](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Gallery-layouts)
+- [Troubleshooting](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Troubleshooting)
 
-### Plugin data for game selected
+***
 
-| CustomOption                   | Type                   | Default       | Description                                                 |
-| ------------------------------ | ---------------------- | ------------- | ----------------------------------------------------------- |
-| HasData                        | bool                   | false         | Indicates if the game has data.                             | 
-| ListScreenshots                | List<Screenshot>       | List empty    | [details](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/blob/Playnite9/Models/Screenshot.cs) | 
+## Specific Plugin Resources
 
-# Integration of plugin elements with [ContentControl](https://playnite.link/docs/devel/tutorials/extensions/customUiIntegration.html#theme-integration)
+To integrate **ScreenshotsVisualizer** into your theme, you will need the following identifiers:
 
-## Visibility 
+- **Plugin ID**: `c6c8276f-91bf-48e5-a1d1-4bee0b493488` (used with `{PluginStatus}`)
+- **SourceName**: `ScreenshotsVisualizer` (used with `{PluginSettings}`)
 
-### Visibility according to the presence of the plugin
+### Integration sanity checklist
 
-```
-<StackPanel Visibility="{PluginStatus Plugin=<PluginId>, Status=Installed}">
-</StackPanel>
-```
+Before troubleshooting deeper, verify these basics:
 
-### Visibility depending the element visibility parameter in plugin settings
+- `Plugin=ScreenshotsVisualizer` is used exactly in bindings.
+- `ContentControl x:Name` matches one of the registered names exactly.
+- The matching `EnableIntegration...` setting is enabled in plugin settings.
+- Test on a game that actually has screenshots/captures.
 
-If the item is not enabled in the plugin settings, it is collapsed.
+***
 
-### Visibility according to the visibility of the element
+### 1. Plugin Settings
 
-```
-<StackPanel Visibility="{Binding ElementName=<SourceName>_<ElementName>, Path=Visibility}">
-</StackPanel>
+These properties are accessible through:
+
+```text
+{PluginSettings Plugin=ScreenshotsVisualizer, Path=SettingName}
 ```
 
-## Plugin elements
+| Setting Property                        | Type | Default | Description                                                    |
+| --------------------------------------- | ---- | ------- | -------------------------------------------------------------- |
+| `EnableIntegrationButton`               | bool | false   | Displays or hides the plugin button.                           |
+| `EnableIntegrationButtonDetails`        | bool | false   | Displays or hides the details count/date on the plugin button. |
+| `EnableIntegrationViewItem`             | bool | false   | Displays or hides the screenshots view item in game lists.     |
+| `EnableIntegrationShowSinglePicture`    | bool | false   | Displays or hides the single screenshot control.               |
+| `EnableIntegrationShowPictures`         | bool | false   | Displays or hides the horizontal screenshots list control.     |
+| `EnableIntegrationShowPicturesVertical` | bool | false   | Displays or hides the vertical screenshots list control.       |
+| `EnableIntegrationPicturesList`         | bool | false   | Displays or hides the full screenshots grid/tab control.       |
 
-### ViewItem (supporting the different options in the plugin settings)
+***
+
+### 2. Selected Game Data
+
+These properties correspond to the currently selected game and are exposed through:
+
+```text
+{PluginSettings Plugin=ScreenshotsVisualizer, Path=Property}
 ```
+
+| Data Property     | Type               | Description                                                            |
+| ----------------- | ------------------ | ---------------------------------------------------------------------- |
+| `HasData`         | bool               | Indicates whether the selected game has screenshots or video captures. |
+| `ListScreenshots` | `List<Screenshot>` | Contains the screenshots associated with the selected game.            |
+
+Each `Screenshot` object exposes the following properties for custom UI bindings:
+
+- `FileName` (`string`): Absolute path to the screenshot or video file.
+- `FileNameOnly` (`string`): File name including its extension.
+- `Modifed` (`DateTime`): Last modification timestamp of the file.
+- `IsVideo` (`bool`): `True` if the file is a video (`.mp4`, `.avi`, `.mkv`, `.webm`).
+- `FileSize` (`long`): File size in bytes.
+- `FileSizeString` (`string`): User-friendly file size, for example `1.8 MB`.
+- `SizeString` (`string`): Image resolution or video dimensions, for example `1920x1080`.
+- `ImageThumbnail` (`string`): Absolute path to the cached image thumbnail; falls back to `FileName` if disabled.
+- `Thumbnail` (`string`): Absolute path to the cached video thumbnail.
+
+For implementation details, see [Screenshot.cs](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/blob/main/source/Models/Screenshot.cs).
+
+***
+
+### 3. UI Controls
+
+To display the built-in plugin UI components, insert a `ContentControl` with one of the following registration names:
+
+```xml
+<!-- View item (game list/grid details indicator) -->
 <ContentControl x:Name="ScreenshotsVisualizer_PluginViewItem" />
-```
 
-### Button (supporting the different options in the plugin settings)
-```
+<!-- Action button -->
 <ContentControl x:Name="ScreenshotsVisualizer_PluginButton" />
-```
-![](https://i.imgur.com/Gmywfyu.png) ![](https://i.imgur.com/TfCE5zr.png)
 
-### Single screenshot (supporting the different options in the plugin settings)
-```
+<!-- Single screenshot viewer -->
 <ContentControl x:Name="ScreenshotsVisualizer_PluginSinglePicture" />
-```
-Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.  
-![](https://i.imgur.com/jV9WJ0J.png)
 
-### List screenshots (supporting the different options in the plugin settings)
-```
+<!-- Horizontal screenshot list -->
 <ContentControl x:Name="ScreenshotsVisualizer_PluginListScreenshots" />
-```
-Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.  
-![](https://i.imgur.com/gBUO7RM.png)
 
-### List screenshots vertical (supporting the different options in the plugin settings)
-```
+<!-- Vertical screenshot list -->
 <ContentControl x:Name="ScreenshotsVisualizer_PluginListScreenshotsVertical" />
+
+<!-- Full grid / screenshot manager tab -->
+<ContentControl x:Name="ScreenshotsVisualizer_PluginScreenshots" />
 ```
 
-## Custom elements with plugin data
+> **Screenshot placeholder:** Theme editor or game details view showing at least one `ContentControl` slot filled by the plugin (for example horizontal strip or button).  
+> Suggested file: `images/theme-contentcontrol-slots.png`
 
-### Button (example)
-```
+![Theme integration — ContentControl slots](images/theme-contentcontrol-slots.png)
+
+***
+
+### 4. Custom Integration Examples
+
+#### Custom Clickable Button
+
+Use the name `PART_CustomSsvButton` on any WPF `Button` to automatically assign the click handler that opens the screenshots manager window:
+
+```xml
 <Button Name="PART_CustomSsvButton">
-    <ContentControl x:Name="ScreenshotsVisualizer_PluginViewItem" />
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Text="📷 Screenshots: " />
+        <TextBlock Text="{PluginSettings Plugin=ScreenshotsVisualizer, Path=ListScreenshots.Count}" />
+    </StackPanel>
 </Button>
 ```
 
-### Custom list of screenshots (example)
-```
-<ListBox ItemsSource="{PluginSettings Plugin=ScreenshotsVisualizer, Path=ListScreenshots}">
+> **Screenshot placeholder:** Custom `PART_CustomSsvButton` in game details with screenshot count visible.  
+> Suggested file: `images/theme-custom-ssv-button.png`
+
+![Custom clickable button example](images/theme-custom-ssv-button.png)
+
+#### Custom Grid (WrapPanel) of Screenshots
+
+You can bind your own UI elements to the raw screenshots list to display a grid layout:
+
+> [!WARNING]
+> Native `WrapPanel` in a custom `ListBox` is not virtualized. For large screenshot collections, prefer built-in gallery controls. See [Gallery layouts — Performance and custom bindings](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Gallery-layouts#performance-and-custom-bindings).
+
+```xml
+<ListBox ItemsSource="{PluginSettings Plugin=ScreenshotsVisualizer, Path=ListScreenshots}"
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+    <ListBox.ItemsPanel>
+        <ItemsPanelTemplate>
+            <WrapPanel />
+        </ItemsPanelTemplate>
+    </ListBox.ItemsPanel>
+
     <ListBox.ItemTemplate>
         <DataTemplate>
-            <Grid Margin="0,2">
-                <Image HorizontalAlignment="Center" Height="100" VerticalAlignment="Center" Source="{Binding FileName}"/>
-            </Grid>
+            <Border BorderThickness="1"
+                    BorderBrush="#FF555555"
+                    CornerRadius="5"
+                    Margin="5"
+                    Padding="5"
+                    Width="160">
+                <StackPanel>
+                    <Grid Height="90">
+                        <Image Source="{Binding ImageThumbnail}" Stretch="UniformToFill" />
+
+                        <Border Background="#88000000"
+                                CornerRadius="3"
+                                Padding="4,2"
+                                Margin="3"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Visibility="{Binding IsVideo, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock Text="🎥 Video"
+                                       Foreground="White"
+                                       FontSize="10"
+                                       FontWeight="Bold" />
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Text="{Binding FileNameOnly}"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="0,5,0,0"
+                               FontWeight="SemiBold" />
+
+                    <TextBlock Text="{Binding SizeString}"
+                               Foreground="#FF888888"
+                               FontSize="11" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </ListBox.ItemTemplate>
+</ListBox>
+```
+
+> **Screenshot placeholder:** Custom `WrapPanel` grid bound to `ListScreenshots` in game details (few items visible).  
+> Suggested file: `images/theme-custom-wrap-grid.png`
+
+![Custom WrapPanel grid example](images/theme-custom-wrap-grid.png)
+
+#### Custom Horizontal Scrollable List of Screenshots
+
+Here is the same template configured for horizontal scrolling:
+
+```xml
+<ListBox ItemsSource="{PluginSettings Plugin=ScreenshotsVisualizer, Path=ListScreenshots}"
+         ScrollViewer.HorizontalScrollBarVisibility="Auto"
+         ScrollViewer.VerticalScrollBarVisibility="Disabled">
+    <ListBox.ItemsPanel>
+        <ItemsPanelTemplate>
+            <VirtualizingStackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+    </ListBox.ItemsPanel>
+
+    <ListBox.ItemTemplate>
+        <DataTemplate>
+            <Border BorderThickness="1"
+                    BorderBrush="#FF555555"
+                    CornerRadius="5"
+                    Margin="5"
+                    Padding="5"
+                    Width="160">
+                <StackPanel>
+                    <Grid Height="90">
+                        <Image Source="{Binding ImageThumbnail}" Stretch="UniformToFill" />
+
+                        <Border Background="#88000000"
+                                CornerRadius="3"
+                                Padding="4,2"
+                                Margin="3"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Visibility="{Binding IsVideo, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock Text="🎥 Video"
+                                       Foreground="White"
+                                       FontSize="10"
+                                       FontWeight="Bold" />
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Text="{Binding FileNameOnly}"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="0,5,0,0"
+                               FontWeight="SemiBold" />
+
+                    <TextBlock Text="{Binding SizeString}"
+                               Foreground="#FF888888"
+                               FontSize="11" />
+                </StackPanel>
+            </Border>
         </DataTemplate>
     </ListBox.ItemTemplate>
 </ListBox>
