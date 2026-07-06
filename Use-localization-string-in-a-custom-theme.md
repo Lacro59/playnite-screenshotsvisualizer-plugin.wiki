@@ -20,9 +20,6 @@ Quick links:
 2. Add or merge it into your theme resources (Blend or XAML dictionaries).
 3. Reference localization keys via `DynamicResource`.
 
-> **Screenshot placeholder:** Theme resources (Blend or XAML) with `LocSource.xaml` merged into the active dictionary.  
-> Suggested file: `images/theme-locsource-merged.png`
-
 ![Theme — LocSource.xaml merged](images/theme-locsource-merged.png)
 
 ## Example usage
@@ -30,9 +27,6 @@ Quick links:
 ```xml
 <TextBlock Text="{DynamicResource LOCSsvTitle}" Style="{DynamicResource BaseTextBlockStyle}" />
 ```
-
-> **Screenshot placeholder:** Game details or theme preview showing a `LOCSsv...` label resolved at design time or runtime.  
-> Suggested file: `images/theme-localization-label.png`
 
 ![Theme — resolved localization label](images/theme-localization-label.png)
 

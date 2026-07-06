@@ -36,9 +36,6 @@ For a game with **GameId** `203160` and **Name** `Tomb Raider`:
 | `{DropboxFolder}\Screenshots\{Name}`               | `C:\Dropbox\Screenshots\Tomb Raider`                                            |
 | `{SteamScreenshotsDir}\{GameId}\screenshots`       | `C:\Program Files (x86)\Steam\userdata\123456789\760\remote\203160\screenshots` |
 
-> **Screenshot placeholder:** Plugin settings — global screenshots path field with a ready-to-use template (for example `{PlayniteDir}\ExtraMetadata\{GameId}\Screenshots`).  
-> Suggested file: `images/global-screenshots-path-settings.png`
-
 ![Global screenshots path — plugin settings](images/global-screenshots-path-settings.png)
 
 ***

@@ -24,9 +24,6 @@ Quick links:
 
 To inspect `font.ttf` and find icon Unicode values, you can use [FontDrop](https://fontdrop.info/).
 
-> **Screenshot placeholder:** FontDrop showing `font.ttf` with the target glyph and its Unicode code highlighted.  
-> Suggested file: `images/fontdrop-unicode-code.png`
-
 ![FontDrop — Unicode icon code](images/fontdrop-unicode-code.png)
 
 ## Example usage
@@ -38,9 +35,6 @@ The built-in plugin button and view item use glyph **`U+EA38`** (`&#xEA38;`):
 ```xml
 <TextBlock Name="PART_ButtonIcon" Text="&#xEA38;" FontFamily="{DynamicResource CommonFont}" />
 ```
-
-> **Screenshot placeholder:** Theme preview or Playnite runtime showing the icon glyph rendered with the plugin font resource.  
-> Suggested file: `images/theme-icon-font-rendered.png`
 
 ![Theme — rendered plugin icon font](images/theme-icon-font-rendered.png)
 

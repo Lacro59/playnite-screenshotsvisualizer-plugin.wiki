@@ -37,9 +37,6 @@ Use this quick checklist before changing layout:
 - For **`PluginListScreenshotsVertical`**, set an explicit **narrow `Width`** on the theme slot (~220 px) so tiles stay in one column.
 - For large libraries, avoid custom non-virtualized `WrapPanel` templates.
 
-> **Screenshot placeholder:** Side-by-side comparison of the three gallery layouts (horizontal strip, horizontal wrap grid, vertical column) in a theme.  
-> Suggested file: `images/gallery-layouts-comparison.png`
-
 ![Gallery layouts — visual comparison](images/gallery-layouts-comparison.png)
 
 ***

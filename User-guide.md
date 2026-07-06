@@ -19,9 +19,6 @@ This page is the main entry point for everyday **ScreenshotsVisualizer** usage.
 - Confirm screenshots appear for one test game.
 - Add variables (`{GameId}`, then `{Name}`) only after the base path works.
 
-> **Screenshot placeholder:** Playnite game details with screenshots visible after a successful path configuration (test game with known captures).  
-> Suggested file: `images/user-guide-screenshots-detected.png`
-
 ![User guide — screenshots detected in game details](images/user-guide-screenshots-detected.png)
 
 ## Related

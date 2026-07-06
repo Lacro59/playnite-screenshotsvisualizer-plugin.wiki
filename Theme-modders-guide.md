@@ -23,9 +23,6 @@ This page is the main entry point for integrating **ScreenshotsVisualizer** into
 - Validate one control first.
 - Add advanced templates and custom grids after baseline works.
 
-> **Screenshot placeholder:** Theme game details with at least two plugin controls visible (for example button + gallery strip).  
-> Suggested file: `images/theme-modders-guide-integration-overview.png`
-
 ![Theme modders guide — integration overview](images/theme-modders-guide-integration-overview.png)
 
 ## Related

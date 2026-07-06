@@ -103,9 +103,6 @@ To display the built-in plugin UI components, insert a `ContentControl` with one
 <ContentControl x:Name="ScreenshotsVisualizer_PluginScreenshots" />
 ```
 
-> **Screenshot placeholder:** Theme editor or game details view showing at least one `ContentControl` slot filled by the plugin (for example horizontal strip or button).  
-> Suggested file: `images/theme-contentcontrol-slots.png`
-
 ![Theme integration — ContentControl slots](images/theme-contentcontrol-slots.png)
 
 ***
@@ -124,9 +121,6 @@ Use the name `PART_CustomSsvButton` on any WPF `Button` to automatically assign 
     </StackPanel>
 </Button>
 ```
-
-> **Screenshot placeholder:** Custom `PART_CustomSsvButton` in game details with screenshot count visible.  
-> Suggested file: `images/theme-custom-ssv-button.png`
 
 ![Custom clickable button example](images/theme-custom-ssv-button.png)
 
@@ -186,9 +180,6 @@ You can bind your own UI elements to the raw screenshots list to display a grid 
     </ListBox.ItemTemplate>
 </ListBox>
 ```
-
-> **Screenshot placeholder:** Custom `WrapPanel` grid bound to `ListScreenshots` in game details (few items visible).  
-> Suggested file: `images/theme-custom-wrap-grid.png`
 
 ![Custom WrapPanel grid example](images/theme-custom-wrap-grid.png)
 
