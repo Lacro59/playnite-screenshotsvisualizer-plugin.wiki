@@ -81,29 +81,84 @@ For implementation details, see [Screenshot.cs](https://github.com/Lacro59/playn
 
 ### 3. UI Controls
 
-To display the built-in plugin UI components, insert a `ContentControl` with one of the following registration names:
+To display the built-in plugin UI components, insert a `ContentControl` with one of the registration names below. Enable the matching `EnableIntegration...` setting (see [Plugin Settings](#1-plugin-settings)).
+
+For a detailed comparison of the three gallery layouts, see [Gallery layouts — choosing a screenshot control](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Gallery-layouts).
+
+| Control            | `ContentControl` `x:Name`                               | Setting toggle                          |
+| ------------------ | ------------------------------------------------------- | --------------------------------------- |
+| View item          | `ScreenshotsVisualizer_PluginViewItem`                  | `EnableIntegrationViewItem`             |
+| Action button      | `ScreenshotsVisualizer_PluginButton`                    | `EnableIntegrationButton`               |
+| Single picture     | `ScreenshotsVisualizer_PluginSinglePicture`             | `EnableIntegrationShowSinglePicture`    |
+| Horizontal list    | `ScreenshotsVisualizer_PluginListScreenshots`           | `EnableIntegrationShowPictures`         |
+| Vertical list      | `ScreenshotsVisualizer_PluginListScreenshotsVertical`   | `EnableIntegrationShowPicturesVertical` |
+| Full grid          | `ScreenshotsVisualizer_PluginScreenshots`               | `EnableIntegrationPicturesList`         |
+
+#### `PluginViewItem`
+
+Screenshot indicator in game list views when the selected game has captures.
 
 ```xml
-<!-- View item (game list/grid details indicator) -->
 <ContentControl x:Name="ScreenshotsVisualizer_PluginViewItem" />
+```
 
-<!-- Action button -->
+Details view (list):
+
+![PluginViewItem — Details view list](images/plugin-view-item-list.png)
+
+Grid view:
+
+![PluginViewItem — Grid view](images/plugin-view-item-grid.png)
+
+#### `PluginButton`
+
+Action button that opens the screenshots manager. Optional count/date via `EnableIntegrationButtonDetails`.
+
+```xml
 <ContentControl x:Name="ScreenshotsVisualizer_PluginButton" />
+```
 
-<!-- Single screenshot viewer -->
+![PluginButton — action button](images/plugin-button.png)
+
+#### `PluginSinglePicture`
+
+Large viewer for one screenshot with previous/next navigation when linked to a gallery selection.
+
+```xml
 <ContentControl x:Name="ScreenshotsVisualizer_PluginSinglePicture" />
+```
 
-<!-- Horizontal screenshot list -->
+![PluginSinglePicture — single screenshot viewer](images/gallery-layout-single-picture.png)
+
+#### `PluginListScreenshots`
+
+Horizontal filmstrip gallery. See [Gallery layouts](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Gallery-layouts#horizontal-strip-pluginlistscreenshots) for sizing and scroll behaviour.
+
+```xml
 <ContentControl x:Name="ScreenshotsVisualizer_PluginListScreenshots" />
+```
 
-<!-- Vertical screenshot list -->
+![PluginListScreenshots — horizontal strip](images/gallery-layout-strip.png)
+
+#### `PluginListScreenshotsVertical`
+
+Single-column vertical gallery. Prefer a narrow theme slot (~220 px wide).
+
+```xml
 <ContentControl x:Name="ScreenshotsVisualizer_PluginListScreenshotsVertical" />
+```
 
-<!-- Full grid / screenshot manager tab -->
+![PluginListScreenshotsVertical — vertical column](images/gallery-layout-vertical-column.png)
+
+#### `PluginScreenshots`
+
+Full wrap grid with filename and delete action per item. Best in a wide, tall panel or dedicated tab.
+
+```xml
 <ContentControl x:Name="ScreenshotsVisualizer_PluginScreenshots" />
 ```
 
-![Theme integration — ContentControl slots](images/theme-contentcontrol-slots.png)
+![PluginScreenshots — full grid](images/gallery-layout-full-grid.png)
 
 ***
 
