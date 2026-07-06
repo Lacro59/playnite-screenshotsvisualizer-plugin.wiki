@@ -10,21 +10,22 @@ ScreenshotsVisualizer exposes **six** custom theme elements; **three** of them a
 
 ## Quick comparison
 
-|                            | **Horizontal strip**                                                               | **Horizontal wrap grid**                                | **Vertical wrap grid**                                |
+|                            | **Horizontal strip**                                                               | **Horizontal wrap grid**                                | **Vertical column**                                   |
 | -------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------- |
 | **Control**                | `PluginListScreenshots`                                                            | `PluginScreenshots`                                     | `PluginListScreenshotsVertical`                       |
 | **Theme slot name**        | `ScreenshotsVisualizer_PluginListScreenshots`                                      | `ScreenshotsVisualizer_PluginScreenshots`               | `ScreenshotsVisualizer_PluginListScreenshotsVertical` |
 | **Settings toggle**        | `EnableIntegrationShowPictures`                                                    | `EnableIntegrationPicturesList`                         | `EnableIntegrationShowPicturesVertical`               |
-| **Layout panel**           | `VirtualizingStackPanel` (horizontal, single row)                                  | `VirtualizingWrapPanel` (rows left-to-right, then wrap) | `VirtualizingWrapPanel` (`Orientation=Vertical`)      |
-| **Scroll direction**       | Horizontal                                                                         | Vertical (primary)                                      | Vertical (primary)                                    |
+| **Layout panel**           | `VirtualizingStackPanel` (horizontal, single row)                                  | `VirtualizingWrapPanel` (rows left-to-right, then wrap) | `VirtualizingStackPanel` (vertical, single column)    |
+| **Scroll direction**       | Horizontal                                                                         | Vertical (primary)                                      | **Vertical only**                                     |
+| **Horizontal scroll**      | Yes (when items overflow width)                                                    | No (wraps to new rows)                                  | **No** (`HorizontalScrollBarVisibility=Disabled`)   |
 | **Mouse wheel**            | Scrolls horizontally (custom handler)                                              | Standard vertical scroll                                | Standard vertical scroll                              |
-| **Thumbnail size**         | **Dynamic** — fills available height in the theme slot (minus optional date label) | **Fixed** 170×96 px                                     | **Fixed** 200×150 px per cell                         |
-| **Item width**             | Driven by image aspect ratio + slot height                                         | ~220 px column (filename + thumbnail + delete)          | 200 px column                                         |
+| **Thumbnail size**         | **Dynamic** — fills available height in the theme slot (minus optional date label) | **Fixed** 170×96 px                                     | **Fixed** ~150 px cell height (image up to ~120 px)   |
+| **Item width**             | Driven by image aspect ratio + slot height                                         | ~220 px column (filename + thumbnail + delete)          | Stretches to slot width (~**220 px** recommended)     |
 | **Extra UI per item**      | Optional modification date below thumbnail                                         | Filename above thumbnail; delete button                 | Optional modification date below thumbnail            |
 | **User actions**           | Select item (opens linked single picture if configured)                            | Select + delete                                         | Select only                                           |
-| **Best theme slot**        | Narrow **fixed height** band (e.g. game details footer)                            | Wide **tall** area (dedicated screenshots tab / panel)  | Medium width, moderate height                         |
-| **Many screenshots (50+)** | Good — horizontal virtualization                                                   | Good — wrap virtualization (~18 live items at scroll)   | Good — same wrap virtualization                       |
-| **Few screenshots (1–5)**  | Ideal — cinematic strip                                                            | Works; more chrome per item                             | Works; grid may look sparse                           |
+| **Best theme slot**        | Narrow **fixed height** band (e.g. game details footer)                            | Wide **tall** area (dedicated screenshots tab / panel)  | **Narrow** column (~220 px wide), moderate/tall height |
+| **Many screenshots (50+)** | Good — horizontal stack virtualization                                             | Good — wrap virtualization (~18 live items at scroll)   | Good — vertical stack virtualization                  |
+| **Few screenshots (1–5)**  | Ideal — cinematic strip                                                            | Works; more chrome per item                             | Ideal — clean single column                           |
 
 ### Integration guardrails
 
@@ -33,9 +34,10 @@ Use this quick checklist before changing layout:
 - Enable only the gallery toggles you actually use (`EnableIntegrationShowPictures`, `EnableIntegrationShowPicturesVertical`, `EnableIntegrationPicturesList`).
 - Confirm the `ContentControl` `x:Name` matches the selected gallery control.
 - Keep one gallery first, validate it, then add `PluginSinglePicture` link behavior.
+- For **`PluginListScreenshotsVertical`**, set an explicit **narrow `Width`** on the theme slot (~220 px) so tiles stay in one column.
 - For large libraries, avoid custom non-virtualized `WrapPanel` templates.
 
-> **Screenshot placeholder:** Side-by-side comparison of the three gallery layouts (horizontal strip, horizontal wrap grid, vertical wrap grid) in a theme.  
+> **Screenshot placeholder:** Side-by-side comparison of the three gallery layouts (horizontal strip, horizontal wrap grid, vertical column) in a theme.  
 > Suggested file: `images/gallery-layouts-comparison.png`
 
 ![Gallery layouts — visual comparison](images/gallery-layouts-comparison.png)
@@ -85,24 +87,39 @@ A **multi-row grid** that fills available width, then wraps to the next row. Use
 - Full screenshots tab in game details.
 - Grid-style browsing when the user may delete captures from the theme.
 
-### Vertical wrap grid (`PluginListScreenshotsVertical`)
+### Vertical column (`PluginListScreenshotsVertical`)
 
-A **multi-column grid** that fills available height, then wraps to the next column (vertical orientation on the wrap panel).
+A **single-column** list. Items stack top to bottom; overflow scrolls **vertically only**. There is **no horizontal scrollbar** and no multi-column wrap.
 
-#### Vertical grid sizing
+Uses `VirtualizingStackPanel` with `Orientation=Vertical` (not `VirtualizingWrapPanel`).
 
-- Fixed **200×150** px cells (image area + optional date label).
-- Control `Height` / `MaxHeight` / `MinHeight` come from the theme `ContentControl` (not the `IntegrationShowPicturesHeight` plugin setting).
+#### Vertical column sizing
 
-#### Vertical grid UX notes
+- Control `Width`, `Height`, `MinHeight`, and `MaxHeight` come from the theme `ContentControl` (not the `IntegrationShowPicturesHeight` plugin setting).
+- Each item has a fixed **~150 px** cell height (image area up to ~120 px + optional date label below).
+- Item width **stretches** to the slot width — use a **narrow** theme slot (~**220 px**) for a sidebar-column look.
 
+Example theme slot:
+
+```xml
+<ContentControl x:Name="ScreenshotsVisualizer_PluginListScreenshotsVertical"
+                Width="220" MinHeight="280" Height="400" MaxHeight="500"
+                HorizontalAlignment="Left" />
+```
+
+#### Vertical column UX notes
+
+- **Vertical scroll only** — horizontal scrolling is disabled on the built-in `ListBox`.
 - Similar selection behaviour to the horizontal strip (no delete in-theme).
-- Optional date label per item.
+- Optional date label per item (`HideScreenshotsInfos` setting).
+- Pairs well with `PluginSinglePicture` when `LinkWithSinglePicture` is enabled.
 
-#### Vertical grid typical use
+#### Vertical column typical use
 
-- Side column in game details.
-- When you want a grid look but prefer a taller, narrower slot than `PluginScreenshots`.
+- Side column in game details (narrow slot next to description or metadata).
+- When you want a **scrollable thumbnail list** without horizontal overflow or multi-column wrapping.
+
+> **Note:** Earlier plugin versions used `VirtualizingWrapPanel` (`Orientation=Vertical`), which filled height then wrapped to additional columns (and could introduce horizontal scrolling). The current control intentionally uses a **single vertical stack** for predictable sidebar behaviour.
 
 ***
 
@@ -116,7 +133,7 @@ ScreenshotsVisualizer registers **six** `ContentControl` targets via `AddCustomE
 | `PluginButton`                  | `ScreenshotsVisualizer_PluginButton`                  | `EnableIntegrationButton` (+ `EnableIntegrationButtonDetails` for count/date) | Theme slot                                         | Toolbar / details **button** that opens the screenshots manager      |
 | `PluginSinglePicture`           | `ScreenshotsVisualizer_PluginSinglePicture`           | `EnableIntegrationShowSinglePicture`                                          | `IntegrationShowSinglePictureHeight` (settings)    | **Large preview** of the latest or selected capture (image or video) |
 | `PluginListScreenshots`         | `ScreenshotsVisualizer_PluginListScreenshots`         | `EnableIntegrationShowPictures`                                               | `IntegrationShowPicturesHeight` (settings)         | **Horizontal filmstrip** gallery (strip layout on this page)         |
-| `PluginListScreenshotsVertical` | `ScreenshotsVisualizer_PluginListScreenshotsVertical` | `EnableIntegrationShowPicturesVertical`                                       | Theme `ContentControl` height                      | **Vertical wrap** gallery (vertical grid on this page)               |
+| `PluginListScreenshotsVertical` | `ScreenshotsVisualizer_PluginListScreenshotsVertical` | `EnableIntegrationShowPicturesVertical`                                       | Theme `ContentControl` width and height            | **Vertical column** gallery (single column on this page)             |
 | `PluginScreenshots`             | `ScreenshotsVisualizer_PluginScreenshots`             | `EnableIntegrationPicturesList`                                               | Theme `ContentControl` width and height            | **Horizontal wrap** gallery with delete (full grid tab on this page) |
 
 **Not a theme element:** `SsvScreenshotsManager` is opened from the sidebar, top panel, or `PluginButton` — it is not inserted as a `ContentControl` in custom themes.
@@ -133,8 +150,8 @@ Use this decision guide after you decided to show a **gallery** (not just an ico
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Compact **horizontal band** under game info; height controlled from plugin settings | `PluginListScreenshots`                                                                                                  |
 | **Dedicated tab or large panel**; user may **delete** captures from the theme       | `PluginScreenshots`                                                                                                      |
-| **Side column** or medium-width area; grid of fixed-size tiles without delete       | `PluginListScreenshotsVertical`                                                                                          |
-| **Large preview + strip** — clicking a thumbnail updates the big picture            | `PluginListScreenshots` (or vertical grid / full grid) **+** `PluginSinglePicture`, with `LinkWithSinglePicture` enabled |
+| **Narrow side column**; vertical scroll only, no horizontal overflow                | `PluginListScreenshotsVertical`                                                                                          |
+| **Large preview + strip** — clicking a thumbnail updates the big picture            | `PluginListScreenshots` (or vertical column / full grid) **+** `PluginSinglePicture`, with `LinkWithSinglePicture` enabled |
 | Only show that screenshots exist in library views                                   | `PluginViewItem` alone (no gallery)                                                                                      |
 | Open manager without embedding a gallery                                            | `PluginButton` or `PART_CustomSsvButton`                                                                                 |
 
@@ -145,8 +162,9 @@ Need in-theme delete?
   yes → PluginScreenshots
   no  → Is the slot a short horizontal band?
           yes → PluginListScreenshots
-          no  → PluginListScreenshotsVertical (narrow/medium column)
-                or PluginScreenshots (wide tab)
+          no  → Need vertical-only scroll in a narrow column?
+                  yes → PluginListScreenshotsVertical
+                  no  → PluginScreenshots (wide tab / panel)
 ```
 
 ### Recommended theme patterns
@@ -157,7 +175,7 @@ Need in-theme delete?
 | **Preview row**          | `PluginListScreenshots`                         | Footer of game details (fixed height band)               |
 | **Preview + hero image** | `PluginSinglePicture` + `PluginListScreenshots` | Hero image on top, strip below (`LinkWithSinglePicture`) |
 | **Full management tab**  | `PluginScreenshots`                             | Dedicated screenshots tab in game details                |
-| **Sidebar column**       | `PluginListScreenshotsVertical`                 | Narrow column next to description or metadata            |
+| **Sidebar column**       | `PluginListScreenshotsVertical`                 | Narrow column (~220 px) next to description or metadata    |
 
 Enable only the integrations you place in the theme. Unused controls stay hidden when their setting is off.
 
@@ -165,7 +183,9 @@ Enable only the integrations you place in the theme. Unused controls stay hidden
 
 ## Performance and custom bindings
 
-The built-in wrap controls virtualize items: only a small number of `ListBoxItem` containers are alive while scrolling (typically on the order of **15–20**, regardless of total screenshot count).
+The built-in **`PluginScreenshots`** wrap control virtualizes items via `VirtualizingWrapPanel`: only a small number of `ListBoxItem` containers are alive while scrolling (typically on the order of **15–20**, regardless of total screenshot count).
+
+The built-in **stack** galleries (`PluginListScreenshots`, `PluginListScreenshotsVertical`) use `VirtualizingStackPanel` for efficient scrolling along a single axis.
 
 If you build your **own** `ListBox` with a native `WrapPanel` (as shown in [Addition in a custom theme](Addition-in-a-custom-theme#custom-grid-wrappanel-of-screenshots)), **virtualization is disabled**. That approach is acceptable for a handful of items but will degrade with large libraries. Prefer a built-in gallery control when games can have dozens of captures.
 
@@ -179,8 +199,8 @@ Thumbnails are pre-generated during library scan and loaded synchronously from c
 | ------------------------------------ | ------------------------------------------------------------------------------- |
 | `IntegrationShowPicturesHeight`      | Height of **`PluginListScreenshots`** only                                      |
 | `IntegrationShowSinglePictureHeight` | Height of **`PluginSinglePicture`**                                             |
-| `HideScreenshotsInfos`               | Hides per-item date labels on strip and vertical grid                           |
-| `AddBorder`                          | Optional border around thumbnails (strip + vertical grid; full grid uses `Tag`) |
+| `HideScreenshotsInfos`               | Hides per-item date labels on strip and vertical column                         |
+| `AddBorder`                          | Optional border around thumbnails (strip + vertical column; full grid uses `Tag`) |
 | `AddBorderSinglePicture`             | Border on single-picture preview                                                |
 | `LinkWithSinglePicture`              | Gallery selection updates `PluginSinglePicture` when enabled                    |
 | `EnableIntegrationButtonDetails`     | Count and date on `PluginButton`                                                |

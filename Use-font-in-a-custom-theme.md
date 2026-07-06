@@ -31,10 +31,12 @@ To inspect `font.ttf` and find icon Unicode values, you can use [FontDrop](https
 
 ## Example usage
 
-Once the resource is available, use it with `DynamicResource` and an explicit Unicode code:
+Once the resource is available, use it with `DynamicResource` and an explicit Unicode code.
+
+The built-in plugin button and view item use glyph **`U+EA38`** (`&#xEA38;`):
 
 ```xml
-<TextBlock Name="PART_ButtonIcon" Text="&#xEA33;" FontFamily="{DynamicResource CommonFont}" />
+<TextBlock Name="PART_ButtonIcon" Text="&#xEA38;" FontFamily="{DynamicResource CommonFont}" />
 ```
 
 > **Screenshot placeholder:** Theme preview or Playnite runtime showing the icon glyph rendered with the plugin font resource.  
