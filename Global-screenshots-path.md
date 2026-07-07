@@ -5,7 +5,12 @@ You can configure a global directory path for all games by using replacement var
 Quick links:
 
 - [Home](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki)
+- [Per-game screenshots path](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Per-game-screenshots-path)
 - [Troubleshooting](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Troubleshooting)
+
+## Per-game alternative
+
+If only one title needs a custom folder (or must ignore global sources), use [Per-game screenshots path](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Per-game-screenshots-path) instead of duplicating global templates.
 
 ## Recommended workflow
 
@@ -125,3 +130,10 @@ The plugin also expands the following path and library-specific variables:
 | `{ProgramFiles}`              | Program Files folder path.                    |
 | `{CommonProgramFiles(x86)}`   | Common Program Files (x86) folder path.       |
 | `{ProgramFiles(x86)}`         | Program Files (x86) folder path.              |
+
+## Related
+
+- [Home](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki)
+- [User guide](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/User-guide)
+- [Per-game screenshots path](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Per-game-screenshots-path)
+- [Troubleshooting](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Troubleshooting)

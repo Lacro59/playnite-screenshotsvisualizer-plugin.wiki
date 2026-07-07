@@ -5,6 +5,9 @@ This page lists common problems and quick fixes for **ScreenshotsVisualizer**.
 ## Quick navigation
 
 - [Users](#users)
+  - [Global screenshots path does not scan files](#global-screenshots-path-does-not-scan-files)
+  - [Per-game folder configured but nothing appears](#per-game-folder-configured-but-nothing-appears)
+  - [Steam links work in theme but local folders do not](#steam-links-work-in-theme-but-local-folders-do-not)
 - [Theme Modders](#theme-modders)
 - [Need more help](#need-more-help)
 
@@ -27,6 +30,46 @@ This page lists common problems and quick fixes for **ScreenshotsVisualizer**.
 1. Test with a simple fixed path first, then reintroduce variables.
 2. Verify variable usage with [Global screenshots path](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Global-screenshots-path).
 3. Ensure the folder is reachable by the current Windows user session.
+
+### Per-game folder configured but nothing appears
+
+#### Symptoms (Per-game folder)
+
+- A folder was set for one game in plugin **Configuration**, but the screenshots manager or theme stays empty.
+
+#### Likely causes (Per-game folder)
+
+- The game was not added via **Add a game** in **Contexts** (path set elsewhere only).
+- Resolved path does not exist or contains unsupported file extensions.
+- Screenshot data was not refreshed after saving settings.
+- **Override global sources** is off and merged global paths still point elsewhere.
+- Theme checks plugin data while Steam **Links** still load remote images (see below).
+
+#### Fix (Per-game folder)
+
+1. Follow [Per-game screenshots path](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Per-game-screenshots-path).
+2. Use **Test game** in the source editor and confirm **Resolved folder exists**.
+3. Refresh the game scan, then open the screenshots manager — files must appear there first.
+4. Enable the correct `EnableIntegration...` toggles if the issue is theme-only ([Troubleshooting — Theme Modders](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Troubleshooting#theme-modders)).
+
+### Steam links work in theme but local folders do not
+
+#### Symptoms (Steam links vs local folders)
+
+- Screenshots from Steam **Links** show in a custom theme but lag.
+- Locally configured folders do not appear in the same theme slot.
+
+#### Likely causes (Steam links vs local folders)
+
+- The theme displays Steam link URLs, not plugin `ListScreenshots`.
+- Local path is wrong, not scanned, or plugin manager is empty for that game.
+- Both mechanisms are active; the theme prefers remote links.
+
+#### Fix (Steam links vs local folders)
+
+1. Validate local files in the plugin manager ([Per-game screenshots path — Validate in the theme](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Per-game-screenshots-path#validate-in-the-theme)).
+2. Remove Steam screenshot entries from the game's **Links** section once local files work.
+3. For Steam library captures, consider a global template `{SteamScreenshotsDir}\{GameId}\screenshots` from [Global screenshots path](https://github.com/Lacro59/playnite-screenshotsvisualizer-plugin/wiki/Global-screenshots-path) instead of web links.
 
 ## Theme Modders
 
